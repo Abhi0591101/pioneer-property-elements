@@ -1,4 +1,907 @@
-.ppe-shell{width:min(100% - 40px,1780px);margin:0 auto}.ppe-project-grid{display:grid;gap:28px}.ppe-columns-1{grid-template-columns:1fr}.ppe-columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}.ppe-columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}.ppe-columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}.ppe-project-card{background:#fff;border:1px solid #c8c8c8;overflow:hidden}.ppe-card-image-wrap{position:relative;aspect-ratio:1.24/1;background:#eee;overflow:hidden}.ppe-card-image-link{display:block;width:100%;height:100%}.ppe-card-image{width:100%;height:100%;object-fit:cover;display:block}.ppe-card-image-placeholder{background:#ececec}.ppe-card-status{position:absolute;left:0;top:16px;background:#063c86;color:#fff;padding:9px 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.ppe-card-payment{position:absolute;right:0;bottom:18px;background:rgba(0,0,0,.75);color:#fff;padding:6px 10px;font-size:12px;font-weight:700;text-transform:uppercase}.ppe-card-title{font-size:22px;line-height:1.2;margin:0;padding:12px 10px 10px;border-bottom:1px solid #c8c8c8;font-family:Georgia,'Times New Roman',serif;font-weight:500;text-transform:uppercase}.ppe-card-title a{color:#111;text-decoration:none}.ppe-card-info{padding:8px 10px}.ppe-card-info>div{display:grid;grid-template-columns:85px 1fr;gap:10px;padding:5px 0;align-items:start}.ppe-card-info span{font-size:12px;text-transform:uppercase;letter-spacing:.08em}.ppe-card-info strong{font-size:14px;text-align:right;text-transform:uppercase}.ppe-card-actions{display:flex;align-items:stretch;justify-content:center;gap:2px;padding:0 10px 16px}.ppe-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;text-decoration:none!important;font-size:13px;text-transform:uppercase;border:1px solid #aaa;white-space:nowrap}.ppe-btn-primary{background:#0754a9;color:#fff!important;border-color:#0754a9}.ppe-btn-secondary{background:#fff;color:#222!important}.ppe-btn-whatsapp{background:#1fd16a;color:#fff!important;border-color:#1fd16a;min-width:48px}.ppe-single-project-site-main{padding:22px 0 50px}.ppe-project-details{padding:0 0 22px}.ppe-project-heading{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,3vw,52px);font-weight:500;line-height:1.15;margin:0 0 42px;color:#111}.ppe-project-intro{font-size:19px;line-height:1.55;margin-bottom:40px;max-width:none}.ppe-project-intro p{margin:0}.ppe-facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:65px}.ppe-fact{display:flex;flex-direction:column;gap:12px;padding:16px 0 24px;border-bottom:1px solid #c9c9c9}.ppe-fact-label{font-size:16px;color:#5c5c5c}.ppe-fact-value{font-size:22px;font-weight:500;color:#0a0a0a}.ppe-builder-content{padding-top:20px}.ppe-city-site-main{padding:28px 0 55px}.ppe-city-header{margin-bottom:28px}.ppe-city-header h1{font-size:40px}.ppe-pagination{margin-top:30px;text-align:center}.ppe-pagination .page-numbers{display:inline-block;padding:8px 12px;margin:2px;border:1px solid #ccc;text-decoration:none}.ppe-no-projects{grid-column:1/-1}.ppe-builder-content:empty{display:none}
-@media(max-width:1200px){.ppe-columns-4{grid-template-columns:repeat(3,minmax(0,1fr))}.ppe-facts-grid{column-gap:35px}}
-@media(max-width:900px){.ppe-columns-4,.ppe-columns-3{grid-template-columns:repeat(2,minmax(0,1fr))}.ppe-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ppe-project-heading{margin-bottom:28px}.ppe-project-intro{font-size:17px}}
-@media(max-width:600px){.ppe-shell{width:min(100% - 24px,1780px)}.ppe-project-grid,.ppe-columns-4,.ppe-columns-3,.ppe-columns-2{grid-template-columns:1fr}.ppe-facts-grid{grid-template-columns:1fr}.ppe-card-actions{flex-wrap:wrap}.ppe-btn{flex:1 1 auto}.ppe-project-heading{font-size:34px}.ppe-project-intro{font-size:16px}.ppe-fact-value{font-size:20px}}
+.ppe-shell {
+    width: min(100% - 40px, 1780px);
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   M3M Style Project Card Grid & Equal Alignment
+   ========================================================================== */
+.ppe-project-grid {
+    display: grid;
+    gap: 26px;
+    width: 100%;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+.ppe-columns-1 {
+    grid-template-columns: 1fr;
+}
+
+.ppe-columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ppe-columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ppe-columns-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Card Container */
+.ppe-project-card,
+.camels_box {
+    background: #ffffff !important;
+    border: 1px solid #aaa9a9 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    position: relative !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.ppe-project-card:hover,
+.camels_box:hover {
+    border-color: #777777 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ==========================================================================
+   Image Area, Status Badge, & Payment Plan Ribbon
+   ========================================================================== */
+.ppe-card-image-wrap,
+.camelliass,
+.camels_img {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 1.32 / 1 !important;
+    background: #ebebeb !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+}
+
+.ppe-card-image-link {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    text-decoration: none !important;
+}
+
+.ppe-card-image,
+.camels_img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.ppe-project-card:hover .ppe-card-image,
+.camels_box:hover .camels_img img,
+.ppe-card-image-wrap:hover .ppe-card-image {
+    transform: scale(1.12) !important;
+}
+
+.ppe-card-image-placeholder {
+    background: linear-gradient(135deg, #e4e4e4, #f4f4f4) !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Status Badge with Typewriter Effect */
+.status-badge {
+    position: absolute;
+    top: 12px;
+    left: 0px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    z-index: 2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0px 3px 8px #000;
+    padding: 14px;
+    border-radius: 0px 20px 20px 0px;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 28ch;
+    text-align: center;
+    animation: typing 6s steps(28) infinite, blink 0.7s infinite !important;
+}
+
+/* TYPE + DELETE LOOP */
+@-webkit-keyframes typing {
+    0% {
+        width: 0ch;
+    }
+
+    40% {
+        width: 28ch;
+    }
+
+    /* typing */
+    60% {
+        width: 28ch;
+    }
+
+    /* pause */
+    100% {
+        width: 0ch;
+    }
+
+    /* deleting */
+}
+
+@keyframes typing {
+    0% {
+        width: 0ch;
+    }
+
+    40% {
+        width: 28ch;
+    }
+
+    /* typing */
+    60% {
+        width: 28ch;
+    }
+
+    /* pause */
+    100% {
+        width: 0ch;
+    }
+
+    /* deleting */
+}
+
+/* CURSOR BLINK */
+@-webkit-keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* Payment Ribbon */
+.ppe-card-payment,
+.payment-ribbon {
+    position: absolute !important;
+    bottom: 12px !important;
+    right: 0 !important;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.82), #333333) !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    padding: 5px 10px !important;
+    text-align: center !important;
+    border-radius: 4px 0 0 4px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+    z-index: 2 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    transition: background 0.4s ease !important;
+    margin: 0 !important;
+}
+
+.ppe-project-card:hover .ppe-card-payment,
+.ppe-project-card:hover .payment-ribbon,
+.camels_box:hover .payment-ribbon {
+    background: linear-gradient(45deg, rgba(37, 211, 102, 0.9), #25d366) !important;
+}
+
+/* ==========================================================================
+   Project Title (Equal Height Alignment Across Cards)
+   ========================================================================== */
+.ppe-card-title-link,
+.btn__dlf.display_box {
+    display: flex !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    min-height: 48px !important;
+    border-bottom: 1px solid #aaa9a9 !important;
+    background: #ffffff !important;
+    text-decoration: none !important;
+    color: #1f1a17 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.ppe-card-title,
+.text_m3m {
+    font-family: Georgia, "Times New Roman", Times, serif !important;
+    font-size: 17px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #1f1a17 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.ppe-card-title a,
+.ppe-card-title-link:hover .ppe-card-title,
+.ppe-card-title-link:hover .text_m3m {
+    color: #1f1a17 !important;
+    text-decoration: none !important;
+}
+
+/* ==========================================================================
+   Project Info (Price, Type, Location)
+   ========================================================================== */
+.ppe-card-info,
+.camellias_show,
+.stock_rt,
+.display_box_content {
+    padding: 10px 12px 6px !important;
+    background: #ffffff !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    border: none !important;
+    box-sizing: border-box !important;
+}
+
+.ppe-card-info-row,
+.camellias_show .stock-box,
+.stock-box {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    padding: 4px 0 !important;
+    margin: 0 0 4px 0 !important;
+    min-height: 22px !important;
+    box-sizing: border-box !important;
+}
+
+.ppe-card-info-row .left,
+.stock-box .left {
+    position: relative !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    color: #333333 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.ppe-card-info-row .right,
+.stock-box .right {
+    text-align: right !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 0 0 8px !important;
+    word-break: break-word !important;
+}
+
+/* Specific Price Styling */
+.ppe-info-price .right,
+.ppe-card-info .stock-box:first-child .right {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+}
+
+/* Spacing after location */
+.ppe-info-location,
+.ppe-card-info .stock-box:nth-child(3) {
+    margin-bottom: 8px !important;
+}
+
+/* ==========================================================================
+   Action Buttons Container & Hover Sweep Animation
+   ========================================================================== */
+.ppe-card-actions,
+.ppe-card-info .stock-box:last-child {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 8px 0 4px !important;
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.ppe-card-actions span.left,
+.ppe-card-actions span.right,
+.ppe-card-actions .ppe-action-visit,
+.ppe-card-actions .ppe-action-details {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.ppe-card-actions span.ppe-action-wa,
+.ppe-card-actions span:has(.ppe-btn-whatsapp) {
+    display: flex !important;
+    flex: 0 0 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Button Base */
+.ppe-btn,
+.esg-btn,
+.ppe-card-actions button.ppe-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    text-decoration: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+    font-size: 11.5px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.4px !important;
+    border-radius: 0 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   hvr-sweep-to-right (Hover Over Button Effect)
+   ========================================================================== */
+.hvr-sweep-to-right {
+    display: inline-flex !important;
+    vertical-align: middle !important;
+    -webkit-transform: perspective(1px) translateZ(0) !important;
+    transform: perspective(1px) translateZ(0) !important;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0) !important;
+    position: relative !important;
+    -webkit-transition-property: color, border-color !important;
+    transition-property: color, border-color !important;
+    -webkit-transition-duration: 0.3s !important;
+    transition-duration: 0.3s !important;
+    overflow: hidden !important;
+    z-index: 1 !important;
+}
+
+.hvr-sweep-to-right:before,
+a.esg-btn.hvr-sweep-to-right:before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: #000000 !important;
+    -webkit-transform: scaleX(0) !important;
+    transform: scaleX(0) !important;
+    -webkit-transform-origin: 0 50% !important;
+    transform-origin: 0 50% !important;
+    -webkit-transition-property: transform !important;
+    transition-property: transform !important;
+    -webkit-transition-duration: 0.4s !important;
+    transition-duration: 0.4s !important;
+    -webkit-transition-timing-function: ease-out !important;
+    transition-timing-function: ease-out !important;
+}
+
+.hvr-sweep-to-right:hover:before,
+.hvr-sweep-to-right:focus:before,
+.hvr-sweep-to-right:active:before,
+button.ppe-btn.hvr-sweep-to-right:hover:before,
+button.ppe-btn.hvr-sweep-to-right:focus:before,
+a.ppe-btn.hvr-sweep-to-right:hover:before,
+a.ppe-btn.hvr-sweep-to-right:focus:before,
+.esg-btn.hvr-sweep-to-right:hover:before,
+.esg-btn.hvr-sweep-to-right:focus:before {
+    -webkit-transform: scaleX(1) !important;
+    transform: scaleX(1) !important;
+    background: #000000 !important;
+}
+
+.hvr-sweep-to-right:hover,
+.hvr-sweep-to-right:focus,
+.hvr-sweep-to-right:active,
+a.hvr-sweep-to-right:hover,
+a.hvr-sweep-to-right:focus,
+a.hvr-sweep-to-right:active,
+button.hvr-sweep-to-right:hover,
+button.hvr-sweep-to-right:focus,
+button.hvr-sweep-to-right:active {
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+/* Primary Button (Request Visit) */
+.ppe-btn-primary,
+.enquire-btn2,
+.ppe-card-actions button.ppe-btn-primary,
+.ppe-card-actions a.ppe-btn-primary {
+    background: #0347ac !important;
+    color: #ffffff !important;
+    border: 1px solid #0347ac !important;
+}
+
+.ppe-btn-primary:hover,
+.ppe-btn-primary:focus,
+.ppe-btn-primary:active,
+.enquire-btn2:hover,
+.enquire-btn2:focus,
+.enquire-btn2:active,
+.ppe-card-actions button.ppe-btn-primary:hover,
+.ppe-card-actions button.ppe-btn-primary:focus,
+.ppe-card-actions button.ppe-btn-primary:active,
+.ppe-card-actions a.ppe-btn-primary:hover,
+.ppe-card-actions a.ppe-btn-primary:focus,
+.ppe-card-actions a.ppe-btn-primary:active {
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+/* Secondary Button (View Details) */
+.ppe-btn-secondary,
+.stock-box:last-child span.right a,
+.ppe-card-actions a.ppe-btn-secondary,
+.ppe-card-actions .ppe-action-details a {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #b9b9b9 !important;
+}
+
+.ppe-btn-secondary:hover,
+.ppe-btn-secondary:focus,
+.ppe-btn-secondary:active,
+.stock-box:last-child span.right a:hover,
+.stock-box:last-child span.right a:focus,
+.stock-box:last-child span.right a:active,
+.ppe-card-actions a.ppe-btn-secondary:hover,
+.ppe-card-actions a.ppe-btn-secondary:focus,
+.ppe-card-actions a.ppe-btn-secondary:active,
+.ppe-card-actions .ppe-action-details a:hover,
+.ppe-card-actions .ppe-action-details a:focus,
+.ppe-card-actions .ppe-action-details a:active,
+a.ppe-btn-secondary:hover,
+a.ppe-btn-secondary:focus,
+a.ppe-btn-secondary:active,
+.ppe-btn.ppe-btn-secondary:hover,
+.ppe-btn.ppe-btn-secondary:focus,
+.ppe-btn.ppe-btn-secondary:active {
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+/* WhatsApp Button */
+.ppe-btn-whatsapp,
+.ppe-card-actions a.ppe-btn-whatsapp {
+    background: #25d366 !important;
+    color: #ffffff !important;
+    border: 1px solid #25d366 !important;
+    min-width: 44px !important;
+    width: 44px !important;
+    max-width: 44px !important;
+    padding: 0 !important;
+    font-size: 22px !important;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease !important;
+}
+
+.ppe-btn-whatsapp:hover,
+.ppe-btn-whatsapp:focus,
+.ppe-card-actions a.ppe-btn-whatsapp:hover {
+    background: #20ba5a !important;
+    border-color: #20ba5a !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+.ppe-wa-icon {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    color: #ffffff !important;
+    fill: currentColor !important;
+}
+
+.fa-brands.fa-whatsapp {
+    font-size: 22px !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Request Visit Modal
+   ========================================================================== */
+.ppe-visit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.ppe-visit-modal.is-open {
+    display: flex;
+}
+
+.ppe-visit-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.ppe-visit-modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 460px);
+    background: #ffffff;
+    padding: 32px 30px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.ppe-visit-modal-dialog h3 {
+    margin: 0 0 6px !important;
+    font-family: Georgia, "Times New Roman", Times, serif !important;
+    font-size: 28px !important;
+    font-weight: 500 !important;
+    color: #111111 !important;
+}
+
+.ppe-visit-project-name {
+    margin: 0 0 20px !important;
+    color: #0347ac;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ppe-visit-modal-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    background: none !important;
+    border: 0 !important;
+    font-size: 32px;
+    line-height: 1;
+    color: #444444;
+    cursor: pointer;
+    padding: 4px 8px !important;
+}
+
+.ppe-visit-modal-close:hover {
+    color: #000000;
+}
+
+.ppe-visit-form {
+    display: grid;
+    gap: 14px;
+}
+
+.ppe-visit-form label {
+    display: grid;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #333333;
+}
+
+.ppe-visit-form input {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 42px !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 14px !important;
+    outline: none !important;
+}
+
+.ppe-visit-form input:focus {
+    border-color: #0347ac !important;
+}
+
+.ppe-visit-submit {
+    min-height: 46px !important;
+    background: #0347ac !important;
+    color: #ffffff !important;
+    border: 1px solid #0347ac !important;
+    border-radius: 0 !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    font-size: 13px !important;
+    letter-spacing: 0.8px !important;
+    transition: background 0.3s ease !important;
+}
+
+.ppe-visit-submit:hover {
+    background: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.ppe-modal-open {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Single Project Page & City Archive
+   ========================================================================== */
+.ppe-single-project-site-main {
+    padding: 22px 0 50px;
+}
+
+.ppe-project-details {
+    padding: 0 0 22px;
+}
+
+.ppe-project-heading {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(32px, 3vw, 50px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 0 36px;
+    color: #111111;
+}
+
+.ppe-project-intro {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 38px;
+    max-width: none;
+    color: #333333;
+}
+
+.ppe-project-intro p {
+    margin: 0;
+}
+
+.ppe-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 55px;
+}
+
+.ppe-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0 22px;
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.ppe-fact-label {
+    font-size: 15px;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ppe-fact-value {
+    font-size: 21px;
+    font-weight: 400;
+    color: #0a0a0a;
+}
+
+.ppe-builder-content {
+    padding-top: 20px;
+}
+
+.ppe-city-site-main {
+    padding: 28px 0 55px;
+}
+
+.ppe-city-header {
+    margin-bottom: 28px;
+}
+
+.ppe-city-header h1 {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 38px;
+    color: #111111;
+}
+
+.ppe-pagination {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.ppe-pagination .page-numbers {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 2px;
+    border: 1px solid #cccccc;
+    text-decoration: none;
+    color: #222222;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ppe-pagination .page-numbers.current,
+.ppe-pagination .page-numbers:hover {
+    background: #0347ac;
+    color: #ffffff;
+    border-color: #0347ac;
+}
+
+.ppe-no-projects {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 16px;
+    color: #666666;
+    padding: 40px 0;
+}
+
+.ppe-builder-content:empty {
+    display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .ppe-project-grid {
+        gap: 20px;
+    }
+
+    .ppe-columns-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ppe-facts-grid {
+        column-gap: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .ppe-columns-4,
+    .ppe-columns-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ppe-facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ppe-project-heading {
+        margin-bottom: 24px;
+    }
+
+    .ppe-project-intro {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ppe-shell {
+        width: min(100% - 24px, 1780px);
+    }
+
+    .ppe-project-grid,
+    .ppe-columns-4,
+    .ppe-columns-3,
+    .ppe-columns-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .ppe-facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ppe-btn,
+    .esg-btn,
+    .ppe-card-actions button.ppe-btn {
+        font-size: 11px !important;
+        padding: 0 6px !important;
+        min-height: 36px !important;
+        height: 36px !important;
+    }
+
+    .ppe-btn-whatsapp,
+    .ppe-card-actions a.ppe-btn-whatsapp {
+        min-width: 40px !important;
+        width: 40px !important;
+        max-width: 40px !important;
+    }
+
+    .ppe-card-actions span.ppe-action-wa {
+        flex: 0 0 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+    }
+
+    .ppe-project-heading {
+        font-size: 30px;
+    }
+
+    .ppe-project-intro {
+        font-size: 15px;
+    }
+
+    .ppe-fact-value {
+        font-size: 18px;
+    }
+}
+
+/* ==========================================================================\n   Single Project: Force Full Width With Themes That Reserve #primary/Sidebar\n   ========================================================================== */
+body.single-pp_project .ppe-single-project-site-main,
+body.single-pp_project #ppe-project-primary {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    float: none !important;
+    clear: both !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Some themes still output/reserve a sidebar on custom post types. */
+body.single-pp_project #secondary,
+body.single-pp_project .widget-area {
+    display: none !important;
+}
+
+body.single-pp_project .ppe-shell {
+    width: min(100% - 40px, 1780px) !important;
+    max-width: 1780px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}

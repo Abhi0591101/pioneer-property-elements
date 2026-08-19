@@ -21,6 +21,7 @@ class PPE_Shortcodes {
         );
 
         wp_enqueue_style( 'ppe-frontend', PPE_URL . 'assets/css/frontend.css', array(), PPE_VERSION );
+        wp_enqueue_script( 'ppe-frontend', PPE_URL . 'assets/js/frontend.js', array(), PPE_VERSION, true );
         return ppe_project_grid_html( $atts );
     }
 
@@ -29,6 +30,10 @@ class PPE_Shortcodes {
             return '';
         }
         wp_enqueue_style( 'ppe-frontend', PPE_URL . 'assets/css/frontend.css', array(), PPE_VERSION );
-        return ppe_render_project_details( get_the_ID() );
+        wp_enqueue_script( 'ppe-frontend', PPE_URL . 'assets/js/frontend.js', array(), PPE_VERSION, true );
+
+        // Facts only: the single-project template already prints the project title.
+        // This lets PageLayer place the fixed facts anywhere inside builder content.
+        return ppe_render_project_facts( get_the_ID() );
     }
 }

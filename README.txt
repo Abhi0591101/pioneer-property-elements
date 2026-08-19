@@ -76,3 +76,15 @@ PageLayer can render the project grid using its Shortcode widget. The Project ed
 Notes
 -----
 The plugin does not modify the Ultra theme files. Project data remains in WordPress even if the page builder changes later.
+
+Version 1.1.0
+- Project cards restyled to closely match the supplied M3M card reference.
+- Request Visit button is always visible.
+- When Request Visit URL is blank, the button opens a built-in request-visit popup and emails the WordPress admin address.
+- Added proper WhatsApp icon instead of WA text.
+
+= 1.2.0 =
+* Replaced the plain Project Intro / Summary meta textarea with the normal project content editor so PageLayer or SiteOrigin can build the intro area.
+* Existing legacy Project Intro text is copied into post content once when post content is empty.
+* Fixed project facts are appended automatically after builder content when no Project Details element is placed.
+* To continue builder content below the fixed facts, place [pioneer_project_details] in PageLayer or the Pioneer Project Details widget in SiteOrigin at the desired position.

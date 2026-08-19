@@ -16,6 +16,10 @@ function ppe_get_whatsapp_url( $post_id ) {
     return 'https://wa.me/' . $number . '?text=' . $message;
 }
 
+function ppe_whatsapp_icon() {
+    return '<svg class="ppe-wa-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.87 3 3.04 8.82 3.04 15.98c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75a12.95 12.95 0 0 0 6.35 1.62h.01c7.16 0 12.98-5.83 12.98-12.99C29.02 8.82 23.2 3 16.04 3Zm0 23.68h-.01a10.76 10.76 0 0 1-5.49-1.5l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.73 10.73 0 0 1-1.66-5.75c0-5.9 4.8-10.7 10.71-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.81 10.7-10.71 10.7Zm5.87-8.01c-.32-.16-1.9-.94-2.19-1.05-.29-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.58-1.59-.95-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.46.21 2.01.13.61-.09 1.9-.77 2.17-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>';
+}
+
 function ppe_render_project_card( $post_id ) {
     $status      = ppe_meta( $post_id, 'project_status' );
     $payment     = ppe_meta( $post_id, 'payment_plan' );
@@ -25,48 +29,129 @@ function ppe_render_project_card( $post_id ) {
     $visit_url   = ppe_meta( $post_id, 'request_visit_url' );
     $whatsapp    = ppe_get_whatsapp_url( $post_id );
     $permalink   = get_permalink( $post_id );
+    $title       = get_the_title( $post_id );
 
     ob_start();
     ?>
-    <article class="ppe-project-card">
-        <div class="ppe-card-image-wrap">
-            <a href="<?php echo esc_url( $permalink ); ?>" class="ppe-card-image-link" aria-label="<?php echo esc_attr( get_the_title( $post_id ) ); ?>">
-                <?php
-                if ( has_post_thumbnail( $post_id ) ) {
-                    echo get_the_post_thumbnail( $post_id, 'large', array( 'class' => 'ppe-card-image', 'loading' => 'lazy' ) );
-                } else {
-                    echo '<div class="ppe-card-image ppe-card-image-placeholder"></div>';
-                }
-                ?>
-            </a>
-            <?php if ( $status ) : ?>
-                <span class="ppe-card-status"><?php echo esc_html( $status ); ?></span>
-            <?php endif; ?>
-            <?php if ( $payment ) : ?>
-                <span class="ppe-card-payment"><?php echo esc_html( sprintf( 'Payment Plan: %s', $payment ) ); ?></span>
-            <?php endif; ?>
+    <article class="ppe-project-card camels_box" itemscope="" itemprop="itemListElement" itemtype="https://schema.org/ListItem">
+        <div class="ppe-card-image-wrap camelliass">
+            <div class="camels_img">
+                <?php if ( ! empty( $status ) ) : ?>
+                    <div class="ppe-card-status status-badge status-under_construction"><?php echo esc_html( $status ); ?></div>
+                <?php endif; ?>
+                <?php if ( ! empty( $payment ) ) : ?>
+                    <div class="ppe-card-payment payment-ribbon"><?php echo esc_html( sprintf( 'Payment Plan: %s', $payment ) ); ?></div>
+                <?php endif; ?>
+                <a href="<?php echo esc_url( $permalink ); ?>" class="ppe-card-image-link" itemprop="url" aria-label="<?php echo esc_attr( $title ); ?>">
+                    <?php
+                    if ( has_post_thumbnail( $post_id ) ) {
+                        echo get_the_post_thumbnail( $post_id, 'large', array( 'class' => 'ppe-card-image w-100', 'loading' => 'lazy' ) );
+                    } else {
+                        echo '<div class="ppe-card-image ppe-card-image-placeholder w-100"></div>';
+                    }
+                    ?>
+                </a>
+            </div>
         </div>
 
-        <h3 class="ppe-card-title"><a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( get_the_title( $post_id ) ); ?></a></h3>
+        <a href="<?php echo esc_url( $permalink ); ?>" itemprop="url" class="ppe-card-title-link d-flex btn__dlf display_box">
+            <span class="ppe-card-title text_m3m" itemprop="name"><?php echo esc_html( $title ); ?></span>
+        </a>
 
-        <div class="ppe-card-info">
-            <?php if ( $price ) : ?><div><span>Price</span><strong><?php echo esc_html( $price ); ?></strong></div><?php endif; ?>
-            <?php if ( $type ) : ?><div><span>Type</span><strong><?php echo esc_html( $type ); ?></strong></div><?php endif; ?>
-            <?php if ( $location ) : ?><div><span>Location</span><strong><?php echo esc_html( $location ); ?></strong></div><?php endif; ?>
-        </div>
+        <div class="ppe-card-info camellias_show stock_rt display_box_content">
+            <!-- PRICE -->
+            <div class="ppe-card-info-row stock-box ppe-info-price">
+                <span class="left">Price</span>
+                <span class="right"><?php echo $price ? esc_html( $price ) : '&mdash;'; ?></span>
+            </div>
 
-        <div class="ppe-card-actions">
-            <?php if ( $visit_url ) : ?><a class="ppe-btn ppe-btn-primary" href="<?php echo esc_url( $visit_url ); ?>">Request Visit</a><?php endif; ?>
-            <a class="ppe-btn ppe-btn-secondary" href="<?php echo esc_url( $permalink ); ?>">View Details</a>
-            <?php if ( $whatsapp ) : ?><a class="ppe-btn ppe-btn-whatsapp" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><?php endif; ?>
+            <!-- TYPE -->
+            <div class="ppe-card-info-row stock-box ppe-info-type">
+                <span class="left">Type</span>
+                <span class="right"><?php echo $type ? esc_html( $type ) : '&mdash;'; ?></span>
+            </div>
+
+            <!-- LOCATION -->
+            <div class="ppe-card-info-row stock-box ppe-info-location">
+                <span class="left">Location</span>
+                <span class="right"><?php echo $location ? esc_html( $location ) : '&mdash;'; ?></span>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="ppe-card-actions stock-box">
+                <span class="left ppe-action-visit">
+                    <?php if ( $visit_url ) : ?>
+                        <a href="<?php echo esc_url( $visit_url ); ?>" data-project-id="<?php echo esc_attr( $post_id ); ?>" data-project-title="<?php echo esc_attr( $title ); ?>" class="ppe-btn ppe-btn-primary esg-btn hvr-sweep-to-right enquire-btn2">Request Visit</a>
+                    <?php else : ?>
+                        <button type="button" class="ppe-btn ppe-btn-primary esg-btn hvr-sweep-to-right enquire-btn2 ppe-request-visit-trigger" data-ppe-request-visit data-project-id="<?php echo esc_attr( $post_id ); ?>" data-project-title="<?php echo esc_attr( $title ); ?>">Request Visit</button>
+                    <?php endif; ?>
+                </span>
+
+                <span class="left right ppe-action-details">
+                    <a href="<?php echo esc_url( $permalink ); ?>" class="ppe-btn ppe-btn-secondary esg-btn hvr-sweep-to-right">View Details</a>
+                </span>
+
+                <?php if ( $whatsapp ) : ?>
+                    <span class="left ppe-action-wa">
+                        <a href="<?php echo esc_url( $whatsapp ); ?>" class="ppe-btn ppe-btn-whatsapp esg-btn" rel="nofollow noopener" target="_blank" aria-label="<?php echo esc_attr( sprintf( 'WhatsApp about %s', $title ) ); ?>">
+                            <?php echo ppe_whatsapp_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        </a>
+                    </span>
+                <?php endif; ?>
+            </div>
         </div>
     </article>
     <?php
     return ob_get_clean();
 }
 
-function ppe_render_project_details( $post_id ) {
-    $intro = ppe_meta( $post_id, 'project_intro' );
+function ppe_render_request_visit_modal() {
+    static $rendered = false;
+    if ( $rendered ) {
+        return '';
+    }
+    $rendered = true;
+
+    $action_url = admin_url( 'admin-post.php' );
+    $redirect   = get_queried_object_id() ? get_permalink( get_queried_object_id() ) : home_url( '/' );
+
+    ob_start();
+    ?>
+    <div class="ppe-visit-modal" id="ppe-visit-modal" aria-hidden="true">
+        <div class="ppe-visit-modal-backdrop" data-ppe-modal-close></div>
+        <div class="ppe-visit-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ppe-visit-modal-title">
+            <button type="button" class="ppe-visit-modal-close" aria-label="Close" data-ppe-modal-close>&times;</button>
+            <h3 id="ppe-visit-modal-title">Request Visit</h3>
+            <p class="ppe-visit-project-name" data-ppe-project-name></p>
+            <form method="post" action="<?php echo esc_url( $action_url ); ?>" class="ppe-visit-form">
+                <input type="hidden" name="action" value="ppe_request_visit">
+                <input type="hidden" name="project_id" value="" data-ppe-project-id>
+                <input type="hidden" name="redirect_to" value="<?php echo esc_url( $redirect ); ?>">
+                <?php wp_nonce_field( 'ppe_request_visit', 'ppe_request_visit_nonce' ); ?>
+                <label>Name<input type="text" name="name" required></label>
+                <label>Phone<input type="tel" name="phone" required></label>
+                <label>Email<input type="email" name="email"></label>
+                <button type="submit" class="ppe-visit-submit">Request Visit</button>
+            </form>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+function ppe_reset_project_details_rendered() {
+    $GLOBALS['ppe_project_details_rendered'] = false;
+}
+
+function ppe_project_details_were_rendered() {
+    return ! empty( $GLOBALS['ppe_project_details_rendered'] );
+}
+
+function ppe_render_project_heading( $post_id ) {
+    return '<h1 class="ppe-project-heading">' . esc_html( get_the_title( $post_id ) ) . '</h1>';
+}
+
+function ppe_render_project_facts( $post_id ) {
     $facts = array(
         'Total Towers' => ppe_meta( $post_id, 'total_towers' ),
         'Total Floors' => ppe_meta( $post_id, 'total_floors' ),
@@ -76,13 +161,11 @@ function ppe_render_project_details( $post_id ) {
         'Land Area'    => ppe_meta( $post_id, 'land_area' ),
     );
 
+    $GLOBALS['ppe_project_details_rendered'] = true;
+
     ob_start();
     ?>
-    <section class="ppe-project-details">
-        <h1 class="ppe-project-heading"><?php echo esc_html( get_the_title( $post_id ) ); ?></h1>
-        <?php if ( $intro ) : ?>
-            <div class="ppe-project-intro"><?php echo wpautop( esc_html( $intro ) ); ?></div>
-        <?php endif; ?>
+    <section class="ppe-project-details ppe-project-facts">
         <div class="ppe-facts-grid">
             <?php foreach ( $facts as $label => $value ) : ?>
                 <?php if ( ! $value ) { continue; } ?>
@@ -95,6 +178,15 @@ function ppe_render_project_details( $post_id ) {
     </section>
     <?php
     return ob_get_clean();
+}
+
+/**
+ * Backward-compatible full details renderer.
+ * The project template now renders the heading separately so builder content
+ * can replace the old plain-text Project Intro / Summary field.
+ */
+function ppe_render_project_details( $post_id ) {
+    return ppe_render_project_heading( $post_id ) . ppe_render_project_facts( $post_id );
 }
 
 function ppe_project_grid_html( $args = array() ) {
@@ -148,6 +240,8 @@ function ppe_project_grid_html( $args = array() ) {
         echo wp_kses_post( paginate_links( array( 'total' => $query->max_num_pages, 'current' => max( 1, get_query_var( 'paged' ) ) ) ) );
         echo '</nav>';
     }
+
+    echo ppe_render_request_visit_modal(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     wp_reset_postdata();
     return ob_get_clean();
