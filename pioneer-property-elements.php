@@ -1,0 +1,72 @@
+<?php
+/**
+ * Plugin Name: Pioneer Property Elements
+ * Description: Builder-independent real-estate project module for Pioneer Properties. Includes projects, city archives, M3M-inspired project cards, dynamic project details, SiteOrigin widgets, and PageLayer-compatible shortcodes.
+ * Version: 1.0.0
+ * Author: Codapion Technologies
+ * Text Domain: pioneer-property-elements
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+define( 'PPE_VERSION', '1.0.0' );
+define( 'PPE_FILE', __FILE__ );
+define( 'PPE_PATH', plugin_dir_path( __FILE__ ) );
+define( 'PPE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once PPE_PATH . 'includes/helpers.php';
+require_once PPE_PATH . 'includes/class-ppe-post-types.php';
+require_once PPE_PATH . 'includes/class-ppe-meta-boxes.php';
+require_once PPE_PATH . 'includes/class-ppe-shortcodes.php';
+require_once PPE_PATH . 'includes/class-ppe-siteorigin.php';
+
+function ppe_bootstrap() {
+    PPE_Post_Types::init();
+    PPE_Meta_Boxes::init();
+    PPE_Shortcodes::init();
+    PPE_SiteOrigin::init();
+}
+add_action( 'plugins_loaded', 'ppe_bootstrap' );
+
+function ppe_enqueue_assets() {
+    if ( is_singular( 'pp_project' ) || is_tax( 'pp_city' ) || has_shortcode( get_post_field( 'post_content', get_queried_object_id() ), 'pioneer_project_grid' ) || has_shortcode( get_post_field( 'post_content', get_queried_object_id() ), 'pioneer_project_details' ) ) {
+        wp_enqueue_style( 'ppe-frontend', PPE_URL . 'assets/css/frontend.css', array(), PPE_VERSION );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'ppe_enqueue_assets' );
+
+function ppe_single_template( $template ) {
+    if ( is_singular( 'pp_project' ) ) {
+        $plugin_template = PPE_PATH . 'templates/single-pp_project.php';
+        if ( file_exists( $plugin_template ) ) {
+            return $plugin_template;
+        }
+    }
+    return $template;
+}
+add_filter( 'single_template', 'ppe_single_template' );
+
+function ppe_taxonomy_template( $template ) {
+    if ( is_tax( 'pp_city' ) ) {
+        $plugin_template = PPE_PATH . 'templates/taxonomy-pp_city.php';
+        if ( file_exists( $plugin_template ) ) {
+            return $plugin_template;
+        }
+    }
+    return $template;
+}
+add_filter( 'taxonomy_template', 'ppe_taxonomy_template' );
+
+function ppe_activate() {
+    PPE_Post_Types::register_post_type();
+    PPE_Post_Types::register_taxonomy();
+    flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'ppe_activate' );
+
+function ppe_deactivate() {
+    flush_rewrite_rules();
+}
+register_deactivation_hook( __FILE__, 'ppe_deactivate' );
