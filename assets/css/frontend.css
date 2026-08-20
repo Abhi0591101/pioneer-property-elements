@@ -709,31 +709,34 @@ body.ppe-modal-open {
     margin: 0;
 }
 
-.ppe-facts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 55px;
+.ppe-facts-grid,
+.ppe-facts-3-col {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 45px !important;
+    row-gap: 10px !important;
 }
 
 .ppe-fact {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px 0 22px;
-    border-bottom: 1px solid #d5d5d5;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 16px 0 20px !important;
+    border-bottom: 1px solid #d5d5d5 !important;
 }
 
 .ppe-fact-label {
-    font-size: 15px;
-    color: #666666;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 14px !important;
+    color: #666666 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-weight: 500 !important;
 }
 
 .ppe-fact-value {
-    font-size: 21px;
-    font-weight: 400;
-    color: #0a0a0a;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: #0a0a0a !important;
 }
 
 .ppe-builder-content {
@@ -801,8 +804,9 @@ body.ppe-modal-open {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .ppe-facts-grid {
-        column-gap: 30px;
+    .ppe-facts-grid,
+    .ppe-facts-3-col {
+        column-gap: 30px !important;
     }
 }
 
@@ -813,8 +817,10 @@ body.ppe-modal-open {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .ppe-facts-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ppe-facts-grid,
+    .ppe-facts-3-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 24px !important;
     }
 
     .ppe-project-heading {
@@ -838,8 +844,9 @@ body.ppe-modal-open {
         grid-template-columns: 1fr;
     }
 
-    .ppe-facts-grid {
-        grid-template-columns: 1fr;
+    .ppe-facts-grid,
+    .ppe-facts-3-col {
+        grid-template-columns: 1fr !important;
     }
 
     .ppe-btn,
@@ -904,4 +911,30 @@ body.single-pp_project .ppe-shell {
     margin-left: auto !important;
     margin-right: auto !important;
     box-sizing: border-box !important;
+}
+/* v1.2.3 - Request Visit popup/template ID integration */
+.ppe-builder-popup-dialog {
+    width: min(100%, 760px);
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    padding: 0;
+}
+
+.ppe-builder-popup-content {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ppe-builder-popup-content > :first-child {
+    margin-top: 0;
+}
+
+.ppe-builder-popup-content > :last-child {
+    margin-bottom: 0;
+}
+
+.ppe-request-visit-trigger.is-disabled,
+.ppe-request-visit-trigger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed !important;
 }

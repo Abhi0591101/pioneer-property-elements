@@ -79,8 +79,8 @@ The plugin does not modify the Ultra theme files. Project data remains in WordPr
 
 Version 1.1.0
 - Project cards restyled to closely match the supplied M3M card reference.
-- Request Visit button is always visible.
-- When Request Visit URL is blank, the button opens a built-in request-visit popup and emails the WordPress admin address.
+- Request Visit button uses the per-project Request Visit Popup ID field.
+- Enter the WordPress/PageLayer/SiteOrigin content/template ID that contains the popup form. The plugin opens that builder content in a modal; there is no Request Visit URL field and no built-in form.
 - Added proper WhatsApp icon instead of WA text.
 
 = 1.2.0 =
